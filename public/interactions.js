@@ -140,3 +140,26 @@
     upd();
   });
 })();
+
+/* Light / dark toggle: remembers the visitor's choice, otherwise follows the device */
+(function(){
+  var btn=document.getElementById('themeToggle'),root=document.documentElement;
+  if(!btn)return;
+  var meta=document.querySelectorAll('meta[name="theme-color"]');
+  function saved(){try{return localStorage.getItem('theme')}catch(e){return null}}
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+    [].forEach.call(meta,function(m){m.setAttribute('content',t==='dark'?'#111111':'#F7F6F2')});
+  }
+  var mq=window.matchMedia('(prefers-color-scheme: light)');
+  apply(root.getAttribute('data-theme')||(mq.matches?'light':'dark'));
+  btn.addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.classList.add('theme-anim');apply(t);
+    try{localStorage.setItem('theme',t)}catch(e){}
+    setTimeout(function(){root.classList.remove('theme-anim')},450);
+  });
+  var onSys=function(e){if(!saved())apply(e.matches?'light':'dark')};
+  mq.addEventListener?mq.addEventListener('change',onSys):mq.addListener(onSys);
+})();

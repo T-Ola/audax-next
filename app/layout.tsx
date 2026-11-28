@@ -36,9 +36,15 @@ export const viewport: Viewport = {
   ],
 };
 
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Apply the saved or system theme before paint so there is no flash */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );
