@@ -1,0 +1,108 @@
+
+(function(){
+  var r=document.getElementById('plansRight'),m=document.getElementById('planMonth'),x=document.getElementById('planSix'),p=document.getElementById('mgmtPrice');
+  if(!r||!m||!x||!p)return;
+  function set(mode){
+    var six=mode==='six';
+    r.setAttribute('data-mode',mode);
+    p.textContent=six?'$1,350':'$1,800';
+    m.classList.toggle('on',!six);x.classList.toggle('on',six);
+    m.setAttribute('aria-pressed',String(!six));x.setAttribute('aria-pressed',String(six));
+  }
+  m.addEventListener('click',function(){set('month')});
+  x.addEventListener('click',function(){set('six')});
+})();
+
+(function(){
+  var view=document.getElementById('phonesView'),track=document.getElementById('phonesTrack'),dots=document.getElementById('phonesDots'),
+      prev=document.getElementById('phonesPrev'),next=document.getElementById('phonesNext');
+  if(!view||!track||!prev||!next)return;
+  var cards=[].slice.call(track.children),n=cards.length,idx=0,gap=28;
+  function per(){var w=window.innerWidth;return w>960?3:(w>620?2:1)}
+  function pages(){return Math.ceil(n/per())}
+  function maxIdx(){return Math.max(0,n-per())}
+  function build(){
+    dots.innerHTML='';
+    for(var i=0;i<pages();i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.addEventListener('click',function(){go(i*per())});dots.appendChild(b)})(i)}
+  }
+  function go(i){
+    idx=Math.min(Math.max(0,i),maxIdx());
+    var step=cards[0].getBoundingClientRect().width+gap;
+    track.style.transform='translateX('+(-idx*step)+'px)';
+    var page=Math.min(pages()-1,Math.round(idx/per()));
+    if(idx===maxIdx())page=pages()-1;
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===page)});
+    prev.disabled=idx<=0;next.disabled=idx>=maxIdx();
+  }
+  prev.addEventListener('click',function(){go(idx-per())});
+  next.addEventListener('click',function(){go(idx+per())});
+  window.addEventListener('resize',function(){build();go(idx)});
+  var sx=null,sy=null;
+  view.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+  view.addEventListener('touchend',function(e){
+    if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?go(idx+per()):go(idx-per())}
+  },{passive:true});
+  cards.forEach(function(c){
+    var sc=c.querySelector('.phone-screen');
+    function touched(){c.classList.add('touched')}
+    sc.addEventListener('scroll',touched,{passive:true});
+    sc.addEventListener('wheel',touched,{passive:true});
+    sc.addEventListener('touchmove',touched,{passive:true});
+    sc.addEventListener('pointerdown',touched);
+    sc.addEventListener('keydown',touched);
+  });
+  build();go(0);
+})();
+
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var aov=$('roiAov'),cr=$('roiCr'),list=$('roiList'),out=$('roiOut');
+  if(!aov||!cr||!list||!out)return;
+  var usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),num=new Intl.NumberFormat('en-US');
+  var cur=0,raf=0;
+  function fill(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+  function tween(to){
+    cancelAnimationFrame(raf);var from=cur,t0=null;
+    function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/350,1),e=1-Math.pow(1-k,3);cur=from+(to-from)*e;out.textContent=usd.format(cur);if(k<1)raf=requestAnimationFrame(step)}
+    raf=requestAnimationFrame(step);
+  }
+  function calc(){
+    var a=+aov.value,c=+cr.value,l=+list.value,orders=l*c/100,m=orders*a;
+    $('roiAovV').textContent=usd.format(a);$('roiCrV').textContent=c.toFixed(1)+'%';$('roiListV').textContent=num.format(l);
+    $('roiOrders').textContent=num.format(Math.round(orders));$('roiYear').textContent=usd.format(m*12);
+    [aov,cr,list].forEach(fill);tween(m);
+  }
+  [aov,cr,list].forEach(function(e){e.addEventListener('input',calc)});
+  calc();
+})();
+
+(function(){
+  [].forEach.call(document.querySelectorAll('.case'),function(root){
+  var view=root.querySelector('.phones-view'),track=root.querySelector('.phones-track'),dots=root.querySelector('.phones-dots'),
+      prev=root.querySelector('.cs-prev'),next=root.querySelector('.cs-next');
+  if(!view||!track||!prev||!next||!dots)return;
+  var cards=[].slice.call(track.children),n=cards.length,idx=0,gap=28;
+  function per(){var w=window.innerWidth;return w>960?3:(w>620?2:1)}
+  function pages(){return Math.ceil(n/per())}
+  function maxIdx(){return Math.max(0,n-per())}
+  function build(){dots.innerHTML='';for(var i=0;i<pages();i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Page '+(i+1));b.addEventListener('click',function(){go(i*per())});dots.appendChild(b)})(i)}}
+  function go(i){
+    idx=Math.min(Math.max(0,i),maxIdx());
+    var step=cards[0].getBoundingClientRect().width+gap;
+    track.style.transform='translateX('+(-idx*step)+'px)';
+    var page=idx===maxIdx()?pages()-1:Math.min(pages()-1,Math.round(idx/per()));
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===page)});
+    prev.disabled=idx<=0;next.disabled=idx>=maxIdx();
+  }
+  prev.addEventListener('click',function(){go(idx-per())});
+  next.addEventListener('click',function(){go(idx+per())});
+  window.addEventListener('resize',function(){build();go(idx)});
+  var sx=null,sy=null;
+  view.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+  view.addEventListener('touchend',function(e){if(sx===null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?go(idx+per()):go(idx-per())}},{passive:true});
+  cards.forEach(function(c){var sc=c.querySelector('.phone-screen');function t(){c.classList.add('touched')}
+    sc.addEventListener('scroll',t,{passive:true});sc.addEventListener('wheel',t,{passive:true});sc.addEventListener('touchmove',t,{passive:true});sc.addEventListener('pointerdown',t);sc.addEventListener('keydown',t)});
+  build();go(0);
+  });
+})();
