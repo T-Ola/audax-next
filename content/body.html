@@ -16,17 +16,19 @@
         <linearGradient id="og" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--violet);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--streak);stop-opacity:1"/><stop offset="1" style="stop-color:var(--violet);stop-opacity:0"/></linearGradient>
         <radialGradient id="glow"><stop offset="0" style="stop-color:var(--violet);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--violet);stop-opacity:0"/></radialGradient>
       </defs>
-      <circle cx="600" cy="330" r="360" fill="url(#glow)"/>
-      <g class="ring r1"><ellipse cx="600" cy="330" rx="540" ry="150" fill="none" stroke="url(#og)" stroke-width="1.6"/><ellipse cx="600" cy="330" rx="500" ry="128" fill="none" style="stroke:var(--streak)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 8" opacity=".75"/></g>
-      <g class="ring r2"><ellipse cx="600" cy="330" rx="580" ry="200" fill="none" style="stroke:var(--violet)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 9" opacity=".8"/><ellipse cx="600" cy="330" rx="560" ry="180" fill="none" stroke="url(#og)" stroke-width="1" opacity=".6"/></g>
+      <circle class="orb-glow" cx="600" cy="330" r="360" fill="url(#glow)"/>
+      <g class="ring r1"><path id="orbA" d="M60 330a540 150 0 1 0 1080 0a540 150 0 1 0-1080 0" fill="none" stroke="url(#og)" stroke-width="1.6"/><ellipse class="march" cx="600" cy="330" rx="500" ry="128" fill="none" style="stroke:var(--streak)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 8" opacity=".75"/><g class="comet"><circle r="14" style="fill:var(--streak)" opacity=".18"/><circle r="5" style="fill:var(--streak)"/><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#orbA"/></animateMotion></g><g class="comet"><circle r="10" style="fill:var(--violet)" opacity=".2"/><circle r="3.5" style="fill:var(--violet)"/><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#orbA"/></animateMotion></g></g>
+      <g class="ring r2"><ellipse class="march rev" cx="600" cy="330" rx="580" ry="200" fill="none" style="stroke:var(--violet)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 9" opacity=".8"/><path id="orbB" d="M40 330a560 180 0 1 1 1120 0a560 180 0 1 1-1120 0" fill="none" stroke="url(#og)" stroke-width="1" opacity=".6"/><g class="comet"><circle r="12" style="fill:var(--streak)" opacity=".16"/><circle r="4" style="fill:var(--streak)"/><animateMotion dur="11s" begin="-2s" repeatCount="indefinite"><mpath href="#orbB"/></animateMotion></g></g>
     </svg>
     <header class="hero">
       <span class="pill"><i></i>Klaviyo email and SMS for ecommerce</span>
       <h1>Turn first-time buyers <span class="light">into <i>repeat</i> customers.</span></h1>
       <p class="lead">We build Klaviyo flows, write and design email campaigns, run SMS, and fix deliverability for ecommerce brands.</p>
-      <div class="cta-row">
-        <a class="btn" href="https://calendly.com/tobiobadeyi9/30min" target="_blank" rel="noopener">Book a Call</a>
+      <div class="cta-row" id="heroCta">
+        <a class="btn" href="https://calendly.com/tobiobadeyi9/30min" target="_blank" rel="noopener">Book a Free Audit Call</a>
+        <a class="cta-link" href="#results">See client results <span aria-hidden="true">&darr;</span></a>
       </div>
+      <p class="cta-note"><span>Free account audit</span><span>15-minute call</span><span>No commitment</span></p>
     </header>
     <div class="proof">
       <div><b>53.8%</b><span>average open rate, up from 18.5% on the first send</span></div>
@@ -624,6 +626,11 @@
       <img class="bigmark" src="/img/428452e42c.png" alt="" width="300" height="260">
     </div>
   </div>
+</div>
+
+<div class="m-cta" id="mCta" aria-hidden="true">
+  <div class="m-cta-txt"><b>Free Klaviyo audit</b><span>15-min call &middot; no commitment</span></div>
+  <a class="btn" href="https://calendly.com/tobiobadeyi9/30min" target="_blank" rel="noopener" tabindex="-1">Book a Call</a>
 </div>
 
 <footer>

@@ -106,3 +106,37 @@
   build();go(0);
   });
 })();
+
+/* Mobile sticky CTA: shows after the hero button scrolls away, hides at the final CTA */
+(function(){
+  var bar=document.getElementById('mCta'),hero=document.getElementById('heroCta'),fin=document.getElementById('book');
+  if(!bar||!hero||!('IntersectionObserver' in window))return;
+  var link=bar.querySelector('a'),heroGone=false,finVisible=false;
+  function upd(){
+    var on=heroGone&&!finVisible;
+    bar.classList.toggle('show',on);
+    bar.setAttribute('aria-hidden',String(!on));
+    if(link)link.tabIndex=on?0:-1;
+  }
+  new IntersectionObserver(function(e){heroGone=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd()}).observe(hero);
+  if(fin)new IntersectionObserver(function(e){finVisible=e[0].isIntersecting;upd()},{rootMargin:'0px 0px -10% 0px'}).observe(fin);
+})();
+
+/* Swipe rows on mobile: progress dots under each horizontal card row */
+(function(){
+  var mq=window.matchMedia('(max-width:620px)');
+  [].forEach.call(document.querySelectorAll('.services,.pillars,.stats,.reviews'),function(row){
+    var kids=[].slice.call(row.children),dots=document.createElement('div');
+    dots.className='swipe-dots';dots.setAttribute('aria-hidden','true');
+    kids.forEach(function(){dots.appendChild(document.createElement('i'))});
+    row.parentNode.insertBefore(dots,row.nextSibling);
+    function upd(){
+      if(!mq.matches)return;
+      var w=kids[0].getBoundingClientRect().width+12,i=Math.round(row.scrollLeft/w);
+      if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)i=kids.length-1;
+      [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
+    }
+    row.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+    upd();
+  });
+})();
