@@ -779,3 +779,47 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .founder-team{position:relative;margin-top:22px;padding:18px 20px 18px 22px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--panel);font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:var(--muted);max-width:36em}
 .founder-team b{color:var(--fg);font-weight:700}
 @media (max-width:620px){.founder-team{margin-top:18px;padding:16px 16px 16px 18px;font-size:15.5px}}
+
+/* ===== v13: proof-first page order ===== */
+.sec-line{border-top:1px solid var(--line)}
+#brands{padding-block:clamp(56px,5vw,88px)}
+section[id]{scroll-margin-top:96px}
+
+/* sticky header (desktop); phones keep the bottom Book a Call bar */
+.site-head{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,background .25s}
+.site-head.scrolled{border-bottom-color:var(--line)}
+.site-head nav{padding-block:14px}
+@media (min-width:961px){.site-head{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}}
+@media (max-width:760px){.site-head{position:relative;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}section[id]{scroll-margin-top:16px}}
+@media (min-width:761px) and (max-width:960px){.site-head{margin-inline:-20px;padding-inline:20px}}
+
+/* hero proof line */
+.hero-proof{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 8px;margin:-6px auto 22px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 80%,transparent);font-size:clamp(14px,1vw,16px);color:var(--muted);line-height:1.4}
+.hero-proof b{color:var(--accent);font-weight:800;font-size:1.15em}
+.hero-proof span{color:var(--fg)}
+
+/* category tags under the logo strip */
+.brand-cats{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;max-width:1100px;margin:34px auto 0;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.6}
+.brand-cats span{flex:0 0 100%;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--fg);margin-bottom:4px}
+.brand-cats i{font-style:normal;color:var(--accent)}
+
+/* reporting folded into Monthly Management */
+.plan-report{margin:-4px 0 18px;padding:14px 14px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.plan-report-h{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:10px}
+.plan-report-tags{display:flex;flex-wrap:wrap;gap:6px}
+.plan-report-tags em{font-style:normal;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);line-height:1.3}
+
+/* mid-page CTAs */
+.mid-cta{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:clamp(36px,3vw,56px);padding:clamp(26px,2.4vw,40px) clamp(24px,2.6vw,44px);border-radius:22px;background:var(--violet);color:#fff}
+.mid-cta h3{font-size:clamp(22px,1.9vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.mid-cta p{margin-top:8px;color:rgba(255,255,255,.82);max-width:40em;font-size:clamp(15px,1vw,17px)}
+.mid-cta .btn{flex:none;background:#00FF7F;border-color:#00FF7F;color:#111!important}
+@media (max-width:620px){
+  .hero-proof{margin:-2px auto 16px;padding:8px 14px;font-size:13px;border-radius:16px}
+  .brand-cats{margin-top:24px;font-size:12.5px;gap:4px 8px}
+  .mid-cta{padding:24px 20px;border-radius:18px;margin-top:28px}
+  .mid-cta>div{width:100%}
+  .mid-cta h3{font-size:22px}
+}
+body{margin:0}
+.plan ul{align-content:start}

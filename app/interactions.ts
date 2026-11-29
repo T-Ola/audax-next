@@ -168,4 +168,12 @@ export function initInteractions(){
   mq.addEventListener?mq.addEventListener('change',onSys):mq.addListener(onSys);
 })();
 
+
+/* Sticky header: hairline border once the page scrolls */
+(function(){
+  var h=document.querySelector('.site-head');
+  if(!h||h.dataset.ready)return;h.dataset.ready='1';
+  function upd(){h.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
 }
