@@ -17,9 +17,9 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
-const title = "Audax Marketing | Klaviyo email and SMS retention";
+const title = "Audax Marketing | Email & SMS Marketing for ecommerce";
 const description =
-  "Audax builds and runs the flows, campaigns and segments that bring customers back for a second, third and fourth order. Klaviyo email and SMS retention for e-commerce brands.";
+  "Audax builds and runs the flows, campaigns and segments that bring customers back for a second, third and fourth order. Email & SMS marketing for ecommerce brands.";
 
 export const metadata: Metadata = {
   title,
