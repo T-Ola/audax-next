@@ -1,7 +1,10 @@
+// @ts-nocheck
+/* Page interactions. Runs from a client component after React hydrates the page. */
+export function initInteractions(){
 
 (function(){
   var r=document.getElementById('plansRight'),m=document.getElementById('planMonth'),x=document.getElementById('planSix'),p=document.getElementById('mgmtPrice');
-  if(!r||!m||!x||!p)return;
+  if(!r||!m||!x||!p||r.dataset.ready)return;r.dataset.ready='1';
   function set(mode){
     var six=mode==='six';
     r.setAttribute('data-mode',mode);
@@ -16,7 +19,7 @@
 (function(){
   var view=document.getElementById('phonesView'),track=document.getElementById('phonesTrack'),dots=document.getElementById('phonesDots'),
       prev=document.getElementById('phonesPrev'),next=document.getElementById('phonesNext');
-  if(!view||!track||!prev||!next)return;
+  if(!view||!track||!prev||!next||track.dataset.ready)return;track.dataset.ready='1';
   var cards=[].slice.call(track.children),n=cards.length,idx=0,gap=28;
   function per(){var w=window.innerWidth;return w>960?3:(w>620?2:1)}
   function pages(){return Math.ceil(n/per())}
@@ -58,7 +61,7 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
   var aov=$('roiAov'),cr=$('roiCr'),list=$('roiList'),out=$('roiOut');
-  if(!aov||!cr||!list||!out)return;
+  if(!aov||!cr||!list||!out||out.dataset.ready)return;out.dataset.ready='1';
   var usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),num=new Intl.NumberFormat('en-US');
   var cur=0,raf=0;
   function fill(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')}
@@ -81,7 +84,7 @@
   [].forEach.call(document.querySelectorAll('.case'),function(root){
   var view=root.querySelector('.phones-view'),track=root.querySelector('.phones-track'),dots=root.querySelector('.phones-dots'),
       prev=root.querySelector('.cs-prev'),next=root.querySelector('.cs-next');
-  if(!view||!track||!prev||!next||!dots)return;
+  if(!view||!track||!prev||!next||!dots||track.dataset.ready)return;track.dataset.ready='1';
   var cards=[].slice.call(track.children),n=cards.length,idx=0,gap=28;
   function per(){var w=window.innerWidth;return w>960?3:(w>620?2:1)}
   function pages(){return Math.ceil(n/per())}
@@ -110,7 +113,7 @@
 /* Mobile sticky CTA: shows after the hero button scrolls away, hides at the final CTA */
 (function(){
   var bar=document.getElementById('mCta'),hero=document.getElementById('heroCta'),fin=document.getElementById('book');
-  if(!bar||!hero||!('IntersectionObserver' in window))return;
+  if(!bar||!hero||!('IntersectionObserver' in window)||bar.dataset.ready)return;bar.dataset.ready='1';
   var link=bar.querySelector('a'),heroGone=false,finVisible=false;
   function upd(){
     var on=heroGone&&!finVisible;
@@ -126,6 +129,7 @@
 (function(){
   var mq=window.matchMedia('(max-width:620px)');
   [].forEach.call(document.querySelectorAll('.services,.pillars,.stats,.reviews'),function(row){
+    if(row.dataset.ready)return;row.dataset.ready='1';
     var kids=[].slice.call(row.children),dots=document.createElement('div');
     dots.className='swipe-dots';dots.setAttribute('aria-hidden','true');
     kids.forEach(function(){dots.appendChild(document.createElement('i'))});
@@ -144,7 +148,7 @@
 /* Light / dark toggle: remembers the visitor's choice, otherwise follows the device */
 (function(){
   var btn=document.getElementById('themeToggle'),root=document.documentElement;
-  if(!btn)return;
+  if(!btn||btn.dataset.ready)return;btn.dataset.ready='1';
   var meta=document.querySelectorAll('meta[name="theme-color"]');
   function saved(){try{return localStorage.getItem('theme')}catch(e){return null}}
   function apply(t){
@@ -163,3 +167,5 @@
   var onSys=function(e){if(!saved())apply(e.matches?'light':'dark')};
   mq.addEventListener?mq.addEventListener('change',onSys):mq.addListener(onSys);
 })();
+
+}

@@ -26,5 +26,5 @@ Or from the terminal: `npx vercel` for a preview, `npx vercel --prod` for produc
 - `app/layout.tsx` holds the page title, description, share tags and fonts (Montserrat and IBM Plex Mono via `next/font`).
 - `app/globals.css` holds all styling, including the dark and light themes.
 - `content/body.html` holds the page markup. Edit text, prices and links here.
-- `public/interactions.js` runs the 6-month pricing toggle, the email phone carousels and the ROI calculator.
+- `app/interactions.ts` runs the pricing toggle, email carousels, ROI calculator, sticky CTA, swipe rows and theme toggle. `app/Interactions.tsx` starts it once the page has loaded.
 - `public/img/` holds the logos, email designs and headshot.
