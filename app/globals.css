@@ -774,3 +774,8 @@ h2.big{text-wrap:balance}
 :root[data-theme="light"] .theme-toggle .ic-moon{display:block}
 html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
 @media (max-width:620px){.nav-right{gap:8px}.theme-toggle{width:38px;height:38px;border-radius:10px}.theme-toggle svg{width:17px;height:17px}}
+
+/* ===== v12: A-list team line in founder section ===== */
+.founder-team{position:relative;margin-top:22px;padding:18px 20px 18px 22px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--panel);font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:var(--muted);max-width:36em}
+.founder-team b{color:var(--fg);font-weight:700}
+@media (max-width:620px){.founder-team{margin-top:18px;padding:16px 16px 16px 18px;font-size:15.5px}}
