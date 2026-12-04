@@ -19,6 +19,13 @@ export const metadata: Metadata = {
   description,
   openGraph: { title, description, type: "website", siteName: "Audax Marketing" },
   twitter: { card: "summary", title, description },
+  // Favicon: the standalone mark. Ink version on light tabs, white version on dark tabs.
+  icons: {
+    icon: [
+      { url: "/icons/audax-mark-ink.png", type: "image/png", sizes: "512x512", media: "(prefers-color-scheme: light)" },
+      { url: "/icons/audax-mark-white.png", type: "image/png", sizes: "512x512", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export const viewport: Viewport = {
