@@ -823,3 +823,79 @@ section[id]{scroll-margin-top:96px}
 }
 body{margin:0}
 .plan ul{align-content:start}
+
+/* ===== v14: Audax brand guidelines (Dec 2026) =====
+   Core: Electric Mint #00FF7F, Ink Black #111111, Electric Violet #6C4DFF, Soft Lavender #DCD5FF
+   Neutrals: Slate Grey #747982, Silver Grey #D9DCE1, Cool Mist #EEF1F4, Warm Ivory #F7F6F2, Clean White #FFFFFF
+   Rules: Mint buttons take Ink labels, Violet takes White; no Mint copy on light neutrals;
+   body text needs AA 4.5:1; Montserrat only; headlines Bold to ExtraBold. */
+:root{
+  --mint:#00FF7F;--ink:#111111;--violet:#6C4DFF;--lav:#DCD5FF;
+  --slate:#747982;--silver:#D9DCE1;--mist:#EEF1F4;--ivory:#F7F6F2;--white:#FFFFFF;
+  /* dark mode: Ink foundation, White copy, Silver supporting copy (13.7:1), Mint accent */
+  --bg:var(--ink);--fg:var(--white);--muted:var(--silver);
+  --panel:color-mix(in srgb,var(--white) 6%,var(--ink));
+  --surface2:color-mix(in srgb,var(--white) 3%,var(--ink));
+  --line:color-mix(in srgb,var(--white) 14%,var(--ink));
+  --accent:var(--mint);--on-accent:var(--ink);
+  --btn-bg:var(--mint);--btn-fg:var(--ink);
+  --band-bg:var(--ink);--band-fg:var(--white);--band-muted:var(--silver);--band-line:color-mix(in srgb,var(--white) 14%,var(--ink));--band-accent:var(--mint);
+  --streak:var(--mint);
+  --mono:var(--font);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:var(--ivory);--fg:var(--ink);--muted:color-mix(in srgb,var(--ink) 80%,var(--ivory));
+    --panel:var(--white);--surface2:var(--mist);--line:var(--silver);
+    --accent:var(--violet);--on-accent:var(--white);--streak:var(--violet);
+  }
+}
+:root[data-theme="light"]{
+  --bg:var(--ivory);--fg:var(--ink);--muted:color-mix(in srgb,var(--ink) 80%,var(--ivory));
+  --panel:var(--white);--surface2:var(--mist);--line:var(--silver);
+  --accent:var(--violet);--on-accent:var(--white);--streak:var(--violet);
+}
+body{line-height:1.6}
+
+/* Headlines: Bold to ExtraBold, second line carries the accent ("built to move people.") */
+.hero h1 .light{font-weight:800;color:var(--accent)}
+.hero h1 .light i{font-style:italic;font-weight:800;color:inherit}
+h2.big .light{font-weight:800;color:var(--accent)}
+.band h2.big .light{color:var(--band-accent)}
+.final h2 .light{font-weight:800;color:var(--white)}
+h2.big{font-size:clamp(30px,3.3vw,52px);line-height:1.05}
+@media (min-width:961px){h2.big{font-size:clamp(30px,3.3vw,52px)}}
+.founder-lead{font-weight:400}
+
+/* Labels and CTA text: SemiBold to Bold, 12px minimum, Montserrat (no mono) */
+.pill,.eyebrow.pillish{font-size:12px;font-weight:700}
+.stat .tag,.svc .tag,.pkg .tag,.chip,.ftag{font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.btn{font-weight:700;letter-spacing:.12em}
+.brand-cats span,.plan-report-h,.founder-label,.founder-eyebrow{font-weight:700}
+
+/* Copy on Electric Violet is always White (5.07:1); Lavender/translucent white fall below AA */
+.final .eyebrow,.final .eyebrow.pillish{color:var(--white)}
+.final p,.final p.contact{color:var(--white)}
+.mid-cta p{color:var(--white)}
+.roi-out .roi-lead,.roi-out .roi-stats,.roi-out .roi-fine,.roi-out .roi-label{color:var(--white)}
+.roi-out .btn{background:var(--white);border-color:var(--white);color:var(--ink)!important}
+
+/* Off-palette greys in dark surfaces become Silver */
+.m-cta{background:color-mix(in srgb,var(--ink) 94%,transparent)}
+.m-cta-txt span,.founder-photo figcaption span{color:var(--silver)}
+.founder-photo figcaption{background:color-mix(in srgb,var(--ink) 70%,transparent);color:var(--white)}
+
+/* Trust-line checks: accent disc with a high-contrast tick (Ink on Mint, White on Violet) */
+.cta-note span{position:relative;padding-left:21px}
+.cta-note span::before{position:absolute;left:0;top:50%;transform:translateY(-50%);width:14px;height:14px;background:var(--accent)}
+.cta-note span::after{content:"";position:absolute;left:4.5px;top:50%;width:5px;height:2.6px;margin-top:-2.5px;border-left:1.8px solid var(--on-accent);border-bottom:1.8px solid var(--on-accent);transform:rotate(-45deg)}
+
+/* Cool surfaces for nested stat tiles */
+.case-stat,.plan-report{background:var(--surface2)}
+
+/* Logo clear space: about one arrowhead height around the lockup */
+.brand-link{padding:4px 0}
+.plan-report{background:var(--bg)}
+.plan-report-h{font-size:12px}
+button,input,select,textarea{font-family:inherit}
+.final .eyebrow.pillish::before,.mid-cta .pill i{background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 22%,transparent)}

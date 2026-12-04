@@ -1,20 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, IBM_Plex_Mono } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-montserrat",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-plex-mono",
 });
 
 const title = "Audax Marketing | Email & SMS Marketing for ecommerce";
@@ -40,7 +33,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={montserrat.variable} suppressHydrationWarning>
       <head>
         {/* Apply the saved or system theme before paint so there is no flash */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
