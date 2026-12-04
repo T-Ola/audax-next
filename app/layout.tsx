@@ -25,6 +25,7 @@ export const metadata: Metadata = {
       { url: "/icons/audax-mark-ink.png", type: "image/png", sizes: "512x512", media: "(prefers-color-scheme: light)" },
       { url: "/icons/audax-mark-white.png", type: "image/png", sizes: "512x512", media: "(prefers-color-scheme: dark)" },
     ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
