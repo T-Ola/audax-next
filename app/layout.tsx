@@ -10,9 +10,9 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-const title = "Audax Marketing | Email & SMS Marketing for ecommerce";
+const title = "Klaviyo Email & SMS Agency for Ecommerce | Audax Marketing";
 const description =
-  "Audax builds and runs the flows, campaigns and segments that bring customers back for a second, third and fourth order. Email & SMS marketing for ecommerce brands.";
+  "Klaviyo email and SMS for ecommerce brands. We build the flows and campaigns that earn the second order. Start with a free account audit.";
 
 export const metadata: Metadata = {
   title,

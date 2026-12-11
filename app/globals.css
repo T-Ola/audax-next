@@ -899,3 +899,15 @@ h2.big{font-size:clamp(30px,3.3vw,52px);line-height:1.05}
 .plan-report-h{font-size:12px}
 button,input,select,textarea{font-family:inherit}
 .final .eyebrow.pillish::before,.mid-cta .pill i{background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 22%,transparent)}
+
+/* ===== v15: revised copy support ===== */
+.review-title{font-size:17px;font-weight:700;line-height:1.35;color:var(--fg);margin:-4px 0 -4px}
+.sec-cta{display:flex;justify-content:center;margin-top:clamp(28px,2.6vw,44px)}
+.case-grid:has(> .case-stat:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:960px){.case-grid:has(> .case-stat:nth-child(3):last-child){grid-template-columns:1fr 1fr}}
+.hero .lead{margin-bottom:22px}
+.hero-proof{margin:0 auto}
+.also a{color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.sec-cta .btn{width:100%}.hero .lead{margin-bottom:16px}}
+@media (max-width:620px){nav .btn{white-space:nowrap;font-size:10px;letter-spacing:.06em;padding:10px 11px}}
+@media (max-width:360px){nav .btn{font-size:9.5px;padding:9px 9px;letter-spacing:.04em}.brand-link img{height:26px}}
